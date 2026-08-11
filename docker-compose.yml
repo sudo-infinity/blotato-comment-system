@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: comments
+    # 55432, not 5432: anyone reviewing this probably has their own Postgres running.
+    ports: ['55432:5432']
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d comments']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: .
+    command: ['node', '--experimental-strip-types', 'src/db/migrate.ts']
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/comments
+    depends_on:
+      db: { condition: service_healthy }
+
+  seed:
+    build: .
+    command: ['node', '--experimental-strip-types', 'src/db/seed.ts']
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/comments
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    build: .
+    command: ['node', '--experimental-strip-types', 'src/entrypoints/api.ts']
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/comments
+      CURSOR_SECRET: dev-only-not-a-real-secret
+      USE_FIXTURES: '1'
+    ports: ['3000:3000']
+    depends_on:
+      seed: { condition: service_completed_successfully }
+
+  worker:
+    build: .
+    command: ['node', '--experimental-strip-types', 'src/entrypoints/worker.ts']
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/comments
+      USE_FIXTURES: '1'
+    depends_on:
+      seed: { condition: service_completed_successfully }
+
+  sweeper:
+    build: .
+    command: ['node', '--experimental-strip-types', 'src/entrypoints/sweeper.ts']
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@db:5432/comments
+      USE_FIXTURES: '1'
+      SWEEP_TICK_MS: '5000'
+    depends_on:
+      seed: { condition: service_completed_successfully }
