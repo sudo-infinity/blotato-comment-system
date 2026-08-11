@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "id": "1234567890123456_9998887776665554",
+      "message": "Is the warranty international?",
+      "created_time": "2026-03-01T09:20:00+0000",
+      "from": { "id": "10160000000000001", "name": "Hina Q." },
+      "comment_count": 1,
+      "like_count": 0,
+      "comments": {
+        "data": [
+          {
+            "id": "1234567890123456_9998887776665999",
+            "message": "Yes, two years worldwide.",
+            "created_time": "2026-03-01T09:44:12+0000",
+            "from": { "id": "10159999999999999", "name": "Our Brand" },
+            "like_count": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "1234567890123456_9998887776665560",
+      "message": "",
+      "created_time": "2026-03-01T11:05:33+0000",
+      "like_count": 0
+    }
+  ],
+  "paging": {
+    "cursors": { "after": "MTAxNTUxOTQ0MDkyMDk1NDU2" }
+  }
+}

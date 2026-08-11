@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "id": "17895695668004550",
+      "text": "where can I buy this?",
+      "timestamp": "2026-03-01T09:12:44+0000",
+      "username": "arifa.k",
+      "from": { "id": "17841400000000001", "username": "arifa.k" },
+      "like_count": 3,
+      "replies": {
+        "data": [
+          {
+            "id": "17895695668004777",
+            "text": "@arifa.k link is in our bio!",
+            "timestamp": "2026-03-01T09:31:02+0000",
+            "username": "ourbrand",
+            "from": { "id": "17841409999999999", "username": "ourbrand" },
+            "like_count": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "17895695668004551",
+      "text": "second drop when",
+      "timestamp": "2026-03-01T10:02:10+0000",
+      "username": "d_mehta",
+      "like_count": 0
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "QVFIUmx0ZAk9BEFORE",
+      "after": "QVFIUmx0ZAk9AFTER"
+    },
+    "next": "https://graph.facebook.com/v21.0/17841400000000000/comments?after=QVFIUmx0ZAk9AFTER"
+  }
+}

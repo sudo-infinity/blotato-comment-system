@@ -1,0 +1,16 @@
+{
+  "data": [
+    {
+      "id": "17895695668004552",
+      "text": "shipping to PK?",
+      "timestamp": "2026-03-01T08:40:00+0000",
+      "from": { "id": "17841400000000002" },
+      "like_count": 1
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "QVFIUmx0ZAk9BEFORE2"
+    }
+  }
+}
